@@ -60,7 +60,7 @@
       "sport": "NBA",
       "record": {
         "wins": 12,
-        "losses": 8,
+        "losses": 9,
         "ties": 0
       },
       "expected_performance": 7,
@@ -73,7 +73,7 @@
       "recent_rivalry_losses": [],
       "recent_streak": [
         "L",
-        "W",
+        "L",
         "W",
         "W",
         "W"
