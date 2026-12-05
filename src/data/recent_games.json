@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-04T20:09:58.325097+00:00",
+  "updated_at": "2026-12-05T05:30:38.332040+00:00",
   "source": "espn",
   "games": [
+    {
+      "datetime": "2026-12-05T02:30Z",
+      "team": "Dallas Mavericks",
+      "sport": "NBA",
+      "result": "L",
+      "type": "game",
+      "opponent": "San Antonio Spurs",
+      "team_score": 122,
+      "opponent_score": 129,
+      "score_margin": 7,
+      "is_home": true,
+      "is_overtime": false
+    },
     {
       "datetime": "2026-12-03T01:00Z",
       "team": "Dallas Mavericks",
@@ -182,19 +195,6 @@
       "opponent_score": 87,
       "score_margin": 1,
       "is_home": true,
-      "is_overtime": false
-    },
-    {
-      "datetime": "2026-11-23T00:00Z",
-      "team": "Dallas Mavericks",
-      "sport": "NBA",
-      "result": "W",
-      "type": "game",
-      "opponent": "Utah Jazz",
-      "team_score": 116,
-      "opponent_score": 114,
-      "score_margin": 2,
-      "is_home": false,
       "is_overtime": false
     },
     {
