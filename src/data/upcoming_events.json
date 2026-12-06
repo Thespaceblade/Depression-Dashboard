@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T05:09:04.308001+00:00",
+  "updated_at": "2026-12-06T14:58:27.552031+00:00",
   "source": "espn",
   "events": [
     {
@@ -19,6 +19,15 @@
       "opponent": "Seattle Seahawks",
       "type": "game",
       "is_home": false
+    },
+    {
+      "date": "In 5 days",
+      "datetime": "2026-12-11T01:00Z",
+      "team": "Dallas Mavericks",
+      "sport": "NBA",
+      "opponent": "Portland Trail Blazers",
+      "type": "game",
+      "is_home": true
     },
     {
       "date": "In 5 days",
@@ -127,15 +136,6 @@
       "opponent": "Golden State Warriors",
       "type": "game",
       "is_home": false
-    },
-    {
-      "date": "In 17 days",
-      "datetime": "2026-12-23T03:30Z",
-      "team": "Golden State Warriors",
-      "sport": "NBA",
-      "opponent": "Dallas Mavericks",
-      "type": "game",
-      "is_home": true
     }
   ]
 }
