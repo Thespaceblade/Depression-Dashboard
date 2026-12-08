@@ -1,27 +1,9 @@
 {
-  "updated_at": "2026-12-07T18:01:32.266078+00:00",
+  "updated_at": "2026-12-08T09:15:58.996683+00:00",
   "source": "espn",
   "events": [
     {
-      "date": "Tomorrow",
-      "datetime": "2026-12-08T01:00Z",
-      "team": "Golden State Warriors",
-      "sport": "NBA",
-      "opponent": "New Orleans Pelicans",
-      "type": "game",
-      "is_home": false
-    },
-    {
-      "date": "Tomorrow",
-      "datetime": "2026-12-08T01:15Z",
-      "team": "Dallas Cowboys",
-      "sport": "NFL",
-      "opponent": "Seattle Seahawks",
-      "type": "game",
-      "is_home": false
-    },
-    {
-      "date": "In 4 days",
+      "date": "In 3 days",
       "datetime": "2026-12-11T01:00Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
@@ -30,7 +12,7 @@
       "is_home": true
     },
     {
-      "date": "In 4 days",
+      "date": "In 3 days",
       "datetime": "2026-12-11T03:00Z",
       "team": "Golden State Warriors",
       "sport": "NBA",
@@ -39,7 +21,7 @@
       "is_home": true
     },
     {
-      "date": "In 6 days",
+      "date": "In 5 days",
       "datetime": "2026-12-13T01:00Z",
       "team": "Golden State Warriors",
       "sport": "NBA",
@@ -48,7 +30,7 @@
       "is_home": false
     },
     {
-      "date": "In 8 days",
+      "date": "In 7 days",
       "datetime": "2026-12-15T01:00Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
@@ -57,7 +39,7 @@
       "is_home": true
     },
     {
-      "date": "In 8 days",
+      "date": "In 7 days",
       "datetime": "2026-12-15T01:00Z",
       "team": "Golden State Warriors",
       "sport": "NBA",
@@ -66,7 +48,7 @@
       "is_home": false
     },
     {
-      "date": "In 10 days",
+      "date": "In 9 days",
       "datetime": "2026-12-17T00:00Z",
       "team": "Golden State Warriors",
       "sport": "NBA",
@@ -75,7 +57,7 @@
       "is_home": false
     },
     {
-      "date": "In 10 days",
+      "date": "In 9 days",
       "datetime": "2026-12-17T00:30Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
@@ -84,7 +66,7 @@
       "is_home": false
     },
     {
-      "date": "In 11 days",
+      "date": "In 10 days",
       "datetime": "2026-12-18T00:00Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
@@ -93,7 +75,7 @@
       "is_home": false
     },
     {
-      "date": "In 12 days",
+      "date": "In 11 days",
       "datetime": "2026-12-19T00:30Z",
       "team": "Golden State Warriors",
       "sport": "NBA",
@@ -102,7 +84,7 @@
       "is_home": false
     },
     {
-      "date": "In 13 days",
+      "date": "In 12 days",
       "datetime": "2026-12-20T01:00Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
@@ -111,7 +93,7 @@
       "is_home": true
     },
     {
-      "date": "In 13 days",
+      "date": "In 12 days",
       "datetime": "2026-12-20T21:25Z",
       "team": "Dallas Cowboys",
       "sport": "NFL",
@@ -120,7 +102,7 @@
       "is_home": false
     },
     {
-      "date": "In 14 days",
+      "date": "In 13 days",
       "datetime": "2026-12-21T01:00Z",
       "team": "Golden State Warriors",
       "sport": "NBA",
@@ -129,11 +111,29 @@
       "is_home": false
     },
     {
-      "date": "In 16 days",
+      "date": "In 15 days",
       "datetime": "2026-12-23T03:30Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
       "opponent": "Golden State Warriors",
+      "type": "game",
+      "is_home": false
+    },
+    {
+      "date": "In 15 days",
+      "datetime": "2026-12-23T03:30Z",
+      "team": "Golden State Warriors",
+      "sport": "NBA",
+      "opponent": "Dallas Mavericks",
+      "type": "game",
+      "is_home": true
+    },
+    {
+      "date": "In 16 days",
+      "datetime": "2026-12-24T03:00Z",
+      "team": "Dallas Mavericks",
+      "sport": "NBA",
+      "opponent": "Sacramento Kings",
       "type": "game",
       "is_home": false
     }
