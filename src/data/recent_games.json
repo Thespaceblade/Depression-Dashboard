@@ -1,7 +1,33 @@
 {
-  "updated_at": "2026-12-10T21:43:33.248163+00:00",
+  "updated_at": "2026-12-11T13:03:25.427367+00:00",
   "source": "espn",
   "games": [
+    {
+      "datetime": "2026-12-11T03:00Z",
+      "team": "Golden State Warriors",
+      "sport": "NBA",
+      "result": "W",
+      "type": "game",
+      "opponent": "Denver Nuggets",
+      "team_score": 142,
+      "opponent_score": 117,
+      "score_margin": 25,
+      "is_home": true,
+      "is_overtime": false
+    },
+    {
+      "datetime": "2026-12-11T01:00Z",
+      "team": "Dallas Mavericks",
+      "sport": "NBA",
+      "result": "W",
+      "type": "game",
+      "opponent": "Portland Trail Blazers",
+      "team_score": 129,
+      "opponent_score": 95,
+      "score_margin": 34,
+      "is_home": true,
+      "is_overtime": false
+    },
     {
       "datetime": "2026-12-08T01:15Z",
       "team": "Dallas Cowboys",
@@ -182,32 +208,6 @@
       "opponent_score": 39,
       "score_margin": 1,
       "is_home": true,
-      "is_overtime": false
-    },
-    {
-      "datetime": "2026-11-26T03:00Z",
-      "team": "Golden State Warriors",
-      "sport": "NBA",
-      "result": "W",
-      "type": "game",
-      "opponent": "Sacramento Kings",
-      "team_score": 129,
-      "opponent_score": 110,
-      "score_margin": 19,
-      "is_home": true,
-      "is_overtime": false
-    },
-    {
-      "datetime": "2026-11-25T03:00Z",
-      "team": "Dallas Mavericks",
-      "sport": "NBA",
-      "result": "W",
-      "type": "game",
-      "opponent": "Denver Nuggets",
-      "team_score": 120,
-      "opponent_score": 101,
-      "score_margin": 19,
-      "is_home": false,
       "is_overtime": false
     },
     {
