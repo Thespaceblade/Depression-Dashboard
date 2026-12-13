@@ -1,7 +1,33 @@
 {
-  "updated_at": "2026-12-12T09:01:06.653751+00:00",
+  "updated_at": "2026-12-13T03:39:28.030659+00:00",
   "source": "espn",
   "games": [
+    {
+      "datetime": "2026-12-13T01:00Z",
+      "team": "Golden State Warriors",
+      "sport": "NBA",
+      "result": "W",
+      "type": "game",
+      "opponent": "Cleveland Cavaliers",
+      "team_score": 116,
+      "opponent_score": 106,
+      "score_margin": 10,
+      "is_home": false,
+      "is_overtime": false
+    },
+    {
+      "datetime": "2026-12-12T17:00Z",
+      "team": "North Carolina Tar Heels",
+      "sport": "NCAA Basketball",
+      "result": "W",
+      "type": "game",
+      "opponent": "Georgetown Hoyas",
+      "team_score": 79,
+      "opponent_score": 71,
+      "score_margin": 8,
+      "is_home": false,
+      "is_overtime": false
+    },
     {
       "datetime": "2026-12-11T03:00Z",
       "team": "Golden State Warriors",
@@ -159,19 +185,6 @@
       "is_overtime": false
     },
     {
-      "datetime": "2026-11-28T02:30Z",
-      "team": "Golden State Warriors",
-      "sport": "NBA",
-      "result": "L",
-      "type": "game",
-      "opponent": "Portland Trail Blazers",
-      "team_score": 94,
-      "opponent_score": 116,
-      "score_margin": 22,
-      "is_home": false,
-      "is_overtime": false
-    },
-    {
       "datetime": "2026-11-28T02:00Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
@@ -247,19 +260,6 @@
       "opponent_score": 41,
       "score_margin": 17,
       "is_home": false,
-      "is_overtime": false
-    },
-    {
-      "datetime": "2026-11-21T02:00Z",
-      "team": "North Carolina Tar Heels",
-      "sport": "NCAA Basketball",
-      "result": "W",
-      "type": "game",
-      "opponent": "Marshall Thundering Herd",
-      "team_score": 88,
-      "opponent_score": 72,
-      "score_margin": 16,
-      "is_home": true,
       "is_overtime": false
     }
   ]

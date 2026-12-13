@@ -114,7 +114,7 @@
       "name": "Golden State Warriors",
       "sport": "NBA",
       "record": {
-        "wins": 13,
+        "wins": 14,
         "losses": 10,
         "ties": 0
       },
@@ -129,9 +129,9 @@
       "recent_streak": [
         "W",
         "W",
-        "L",
         "W",
-        "L"
+        "L",
+        "W"
       ],
       "recent_opponents": [],
       "recent_opponent_records": [],
@@ -217,7 +217,7 @@
       "name": "North Carolina Tar Heels",
       "sport": "NCAA Basketball",
       "record": {
-        "wins": 6,
+        "wins": 7,
         "losses": 3,
         "ties": 0
       },
@@ -232,9 +232,9 @@
       "recent_rivalry_losses": [],
       "recent_streak": [
         "W",
-        "L",
-        "L",
         "W",
+        "L",
+        "L",
         "W"
       ],
       "recent_opponents": [],
