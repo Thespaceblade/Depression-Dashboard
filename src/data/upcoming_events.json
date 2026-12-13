@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T03:39:27.461685+00:00",
+  "updated_at": "2026-12-13T20:42:40.024378+00:00",
   "source": "espn",
   "events": [
     {
@@ -129,11 +129,11 @@
       "is_home": true
     },
     {
-      "date": "In 14 days",
-      "datetime": "2026-12-27T01:00Z",
-      "team": "Dallas Mavericks",
-      "sport": "NBA",
-      "opponent": "Phoenix Suns",
+      "date": "In 13 days",
+      "datetime": "2026-12-26T20:30Z",
+      "team": "North Carolina Tar Heels",
+      "sport": "NCAA Football",
+      "opponent": "Illinois Fighting Illini",
       "type": "game",
       "is_home": true
     }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T03:39:28.030659+00:00",
+  "updated_at": "2026-12-13T20:42:40.142082+00:00",
   "source": "espn",
   "games": [
     {
@@ -172,19 +172,6 @@
       "is_overtime": false
     },
     {
-      "datetime": "2026-11-28T17:00Z",
-      "team": "North Carolina Tar Heels",
-      "sport": "NCAA Football",
-      "result": "W",
-      "type": "game",
-      "opponent": "NC State Wolfpack",
-      "team_score": 35,
-      "opponent_score": 6,
-      "score_margin": 29,
-      "is_home": true,
-      "is_overtime": false
-    },
-    {
       "datetime": "2026-11-28T02:00Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
@@ -250,15 +237,28 @@
       "is_overtime": false
     },
     {
-      "datetime": "2026-11-21T17:30Z",
-      "team": "North Carolina Tar Heels",
-      "sport": "NCAA Football",
+      "datetime": "2026-11-15T21:25Z",
+      "team": "Dallas Cowboys",
+      "sport": "NFL",
       "result": "L",
       "type": "game",
-      "opponent": "Virginia Cavaliers",
-      "team_score": 24,
-      "opponent_score": 41,
-      "score_margin": 17,
+      "opponent": "San Francisco 49ers",
+      "team_score": 40,
+      "opponent_score": 46,
+      "score_margin": 6,
+      "is_home": true,
+      "is_overtime": false
+    },
+    {
+      "datetime": "2026-11-08T18:00Z",
+      "team": "Dallas Cowboys",
+      "sport": "NFL",
+      "result": "W",
+      "type": "game",
+      "opponent": "Indianapolis Colts",
+      "team_score": 27,
+      "opponent_score": 23,
+      "score_margin": 4,
       "is_home": false,
       "is_overtime": false
     }
