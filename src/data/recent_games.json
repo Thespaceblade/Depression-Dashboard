@@ -1,7 +1,33 @@
 {
-  "updated_at": "2026-12-14T11:51:05.326955+00:00",
+  "updated_at": "2026-12-15T09:15:30.649641+00:00",
   "source": "espn",
   "games": [
+    {
+      "datetime": "2026-12-15T01:00Z",
+      "team": "Dallas Mavericks",
+      "sport": "NBA",
+      "result": "W",
+      "type": "game",
+      "opponent": "Milwaukee Bucks",
+      "team_score": 119,
+      "opponent_score": 104,
+      "score_margin": 15,
+      "is_home": true,
+      "is_overtime": false
+    },
+    {
+      "datetime": "2026-12-15T01:00Z",
+      "team": "Golden State Warriors",
+      "sport": "NBA",
+      "result": "L",
+      "type": "game",
+      "opponent": "Memphis Grizzlies",
+      "team_score": 129,
+      "opponent_score": 135,
+      "score_margin": 6,
+      "is_home": false,
+      "is_overtime": false
+    },
     {
       "datetime": "2026-12-13T01:00Z",
       "team": "Golden State Warriors",
@@ -156,32 +182,6 @@
       "opponent_score": 125,
       "score_margin": 24,
       "is_home": true,
-      "is_overtime": false
-    },
-    {
-      "datetime": "2026-11-30T01:30Z",
-      "team": "Golden State Warriors",
-      "sport": "NBA",
-      "result": "W",
-      "type": "game",
-      "opponent": "LA Clippers",
-      "team_score": 105,
-      "opponent_score": 103,
-      "score_margin": 2,
-      "is_home": true,
-      "is_overtime": false
-    },
-    {
-      "datetime": "2026-11-28T02:00Z",
-      "team": "Dallas Mavericks",
-      "sport": "NBA",
-      "result": "W",
-      "type": "game",
-      "opponent": "Phoenix Suns",
-      "team_score": 113,
-      "opponent_score": 109,
-      "score_margin": 4,
-      "is_home": false,
       "is_overtime": false
     },
     {
