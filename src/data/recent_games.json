@@ -1,7 +1,33 @@
 {
-  "updated_at": "2026-12-16T23:40:47.064538+00:00",
+  "updated_at": "2026-12-17T04:07:44.222662+00:00",
   "source": "espn",
   "games": [
+    {
+      "datetime": "2026-12-17T00:30Z",
+      "team": "Dallas Mavericks",
+      "sport": "NBA",
+      "result": "W",
+      "type": "game",
+      "opponent": "Brooklyn Nets",
+      "team_score": 124,
+      "opponent_score": 118,
+      "score_margin": 6,
+      "is_home": false,
+      "is_overtime": false
+    },
+    {
+      "datetime": "2026-12-17T00:00Z",
+      "team": "Golden State Warriors",
+      "sport": "NBA",
+      "result": "L",
+      "type": "game",
+      "opponent": "Indiana Pacers",
+      "team_score": 106,
+      "opponent_score": 129,
+      "score_margin": 23,
+      "is_home": false,
+      "is_overtime": false
+    },
     {
       "datetime": "2026-12-16T00:00Z",
       "team": "North Carolina Tar Heels",
@@ -159,19 +185,6 @@
       "is_overtime": false
     },
     {
-      "datetime": "2026-12-02T03:00Z",
-      "team": "Golden State Warriors",
-      "sport": "NBA",
-      "result": "L",
-      "type": "game",
-      "opponent": "Utah Jazz",
-      "team_score": 110,
-      "opponent_score": 114,
-      "score_margin": 4,
-      "is_home": true,
-      "is_overtime": false
-    },
-    {
       "datetime": "2026-12-02T00:30Z",
       "team": "North Carolina Tar Heels",
       "sport": "NCAA Basketball",
@@ -181,19 +194,6 @@
       "team_score": 82,
       "opponent_score": 83,
       "score_margin": 1,
-      "is_home": true,
-      "is_overtime": false
-    },
-    {
-      "datetime": "2026-12-01T01:00Z",
-      "team": "Dallas Mavericks",
-      "sport": "NBA",
-      "result": "L",
-      "type": "game",
-      "opponent": "Boston Celtics",
-      "team_score": 101,
-      "opponent_score": 125,
-      "score_margin": 24,
       "is_home": true,
       "is_overtime": false
     },
