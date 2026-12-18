@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-17T21:40:24.523010+00:00",
+  "updated_at": "2026-12-18T03:29:43.047387+00:00",
   "source": "espn",
   "games": [
+    {
+      "datetime": "2026-12-18T00:00Z",
+      "team": "Dallas Mavericks",
+      "sport": "NBA",
+      "result": "L",
+      "type": "game",
+      "opponent": "Philadelphia 76ers",
+      "team_score": 108,
+      "opponent_score": 111,
+      "score_margin": 3,
+      "is_home": false,
+      "is_overtime": false
+    },
     {
       "datetime": "2026-12-17T00:30Z",
       "team": "Dallas Mavericks",
@@ -168,19 +181,6 @@
       "team_score": 122,
       "opponent_score": 129,
       "score_margin": 7,
-      "is_home": true,
-      "is_overtime": false
-    },
-    {
-      "datetime": "2026-12-03T01:00Z",
-      "team": "Dallas Mavericks",
-      "sport": "NBA",
-      "result": "L",
-      "type": "game",
-      "opponent": "Orlando Magic",
-      "team_score": 96,
-      "opponent_score": 104,
-      "score_margin": 8,
       "is_home": true,
       "is_overtime": false
     },
