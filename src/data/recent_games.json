@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-18T21:29:00.802632+00:00",
+  "updated_at": "2026-12-19T03:24:35.791098+00:00",
   "source": "espn",
   "games": [
+    {
+      "datetime": "2026-12-19T00:00Z",
+      "team": "Golden State Warriors",
+      "sport": "NBA",
+      "result": "L",
+      "type": "game",
+      "opponent": "Toronto Raptors",
+      "team_score": 112,
+      "opponent_score": 115,
+      "score_margin": 3,
+      "is_home": false,
+      "is_overtime": false
+    },
     {
       "datetime": "2026-12-18T00:00Z",
       "team": "Dallas Mavericks",
@@ -142,19 +155,6 @@
       "team_score": 10,
       "opponent_score": 36,
       "score_margin": 26,
-      "is_home": false,
-      "is_overtime": false
-    },
-    {
-      "datetime": "2026-12-08T01:00Z",
-      "team": "Golden State Warriors",
-      "sport": "NBA",
-      "result": "W",
-      "type": "game",
-      "opponent": "New Orleans Pelicans",
-      "team_score": 120,
-      "opponent_score": 119,
-      "score_margin": 1,
       "is_home": false,
       "is_overtime": false
     },
