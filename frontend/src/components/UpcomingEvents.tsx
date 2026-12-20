@@ -8,7 +8,6 @@ export default function UpcomingEvents({ events, teams }: { events: UpcomingEven
 
   return (
     <section>
-      <p className="kicker">Next on the schedule</p>
       <h2 className="section-title">Coming up</h2>
       {events.length === 0 ? (
         <p className="mt-4">Nothing scheduled. Rest, Jason.</p>

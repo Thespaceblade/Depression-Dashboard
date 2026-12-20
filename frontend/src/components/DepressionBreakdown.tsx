@@ -13,7 +13,6 @@ export default function DepressionBreakdown({ data }: { data: DepressionData }) 
 
   return (
     <section>
-      <p className="kicker">Score contributors</p>
       <h2 className="section-title">Who to blame</h2>
       {rows.length === 0 ? (
         <p className="mt-4">Nobody, for once.</p>
