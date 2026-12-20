@@ -57,13 +57,13 @@ export default function Header({ lastUpdated, onRefresh }: Props) {
             type="button"
             onClick={handleRefresh}
             disabled={isRefreshing}
-            title="Reload the dashboard. On Vercel, sports source data updates via scheduled cron."
+            title="Reload the dashboard. Sports data updates every 6 hours."
             className="util-btn"
           >
             {isRefreshing ? 'Reloading…' : 'Reload'}
           </button>
           <a
-            href="https://jasonindata.vercel.app"
+            href="https://www.jasonindata.com"
             target="_blank"
             rel="noopener noreferrer"
             className="util-link"
