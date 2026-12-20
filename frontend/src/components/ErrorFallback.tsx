@@ -1,50 +1,31 @@
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import LittleJason from './cartoon/LittleJason';
+import Weather from './cartoon/Weather';
 
 interface ErrorFallbackProps {
   error: string;
   onRetry: () => void;
 }
 
+/** When the data can't load: a rained-out cartoon and a retry button. */
 export default function ErrorFallback({ error, onRetry }: ErrorFallbackProps) {
-  const githubUrl = 'https://github.com/Thespaceblade/Depression-Dashboard';
-  const portfolioUrl = 'https://www.jasonindata.com';
-  const linkedinUrl = 'https://www.linkedin.com/in/jasoncharwin';
-
   return (
-    <div className="min-h-screen bg-field text-ink">
-      <div className="max-w-xl mx-auto px-4 sm:px-6 py-16 sm:py-24 animate-flood-in">
-        <p className="label-caps text-loss mb-3">Service unavailable</p>
-        <h1 className="font-display text-4xl sm:text-5xl uppercase tracking-wide leading-tight mb-4">
-          Depression
-          <br />
-          Dashboard
-        </h1>
-        <p className="text-muted leading-relaxed mb-6">
-          The API is down or unreachable. Retry in a moment, or open the project while the feed recovers.
-        </p>
-
-        <p className="font-mono text-sm text-loss border border-line border-l-led border-l-2 pl-3 py-3 mb-8">
-          {error}
-        </p>
-
-        <button type="button" onClick={onRetry} className="util-btn mb-10">
+    <div className="min-h-screen bg-paper text-ink flex items-center">
+      <div className="max-w-xl mx-auto px-4 sm:px-6 py-12 text-center pop-in">
+        <div className="relative mx-auto w-[260px] h-[300px]">
+          <Weather weather="rainy" className="absolute top-0 left-0 w-full" />
+          <LittleJason m={0.3} weather="rainy" title="confused" className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[170px]" />
+        </div>
+        <h1 className="font-display text-4xl sm:text-5xl mt-4">Game delayed</h1>
+        <p className="mt-3 text-lg">The feelings feed didn&apos;t load. Even the dashboard needs a minute sometimes.</p>
+        <p className="mt-4 font-receipt text-sm text-tomato">{error}</p>
+        <button type="button" onClick={onRetry} className="chunky-btn bg-sun mt-6">
           Try again
         </button>
-
-        <div className="section-rule pt-8 space-y-3">
-          <p className="label-caps mb-3">Elsewhere</p>
-          <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="util-link flex items-center gap-2">
-            <FaGithub size={14} /> GitHub
+        <p className="mt-8">
+          <a href="https://www.jasonindata.com" className="hand text-xl underline decoration-wavy decoration-tomato underline-offset-4">
+            back to jasonindata.com
           </a>
-          <a href={portfolioUrl} target="_blank" rel="noopener noreferrer" className="util-link block">
-            Portfolio
-          </a>
-          <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="util-link flex items-center gap-2">
-            <FaLinkedin size={14} /> LinkedIn
-          </a>
-        </div>
-
-        <p className="mt-12 label-caps">Built by Jason Charwin</p>
+        </p>
       </div>
     </div>
   );
