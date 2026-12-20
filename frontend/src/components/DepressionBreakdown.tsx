@@ -1,136 +1,50 @@
-import { useState, useEffect } from 'react';
-import { Doughnut } from 'react-chartjs-2';
-import {
-  Chart as ChartJS,
-  ArcElement,
-  Tooltip,
-  Legend,
-} from 'chart.js';
 import type { DepressionData } from '../types';
+import { shortName } from '../mood';
 
-ChartJS.register(ArcElement, Tooltip, Legend);
+const BAR_COLORS = ['#ff6b5b', '#ffcf3f', '#9fc9ff', '#9be7a8', '#ff9ec7', '#c6b4ff', '#ffb36b'];
 
-interface Props {
-  data: DepressionData;
-}
-
-const COLORS = [
-  '#ff3b30',
-  '#ffb000',
-  '#3ddc84',
-  '#e8e0d0',
-  '#c45c26',
-  '#7a8f7c',
-  '#d4a017',
-];
-
-export default function DepressionBreakdown({ data }: Props) {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  const breakdownEntries = Object.entries(data.breakdown);
-
-  if (breakdownEntries.length === 0) {
-    return (
-      <section>
-        <h2 className="section-title mb-1">Breakdown</h2>
-        <p className="label-caps mb-6">Score contributors</p>
-        <p className="text-muted text-sm">No breakdown data available.</p>
-      </section>
-    );
-  }
-
-  const labels = breakdownEntries.map(([name]) => name);
-  const values = breakdownEntries.map(([, entry]) => entry.score || 0);
-  const total = values.reduce((sum, val) => sum + val, 0);
-
-  const chartData = {
-    labels,
-    datasets: [
-      {
-        data: values,
-        backgroundColor: COLORS.slice(0, labels.length),
-        borderColor: '#0c100e',
-        borderWidth: 2,
-      },
-    ],
-  };
-
-  const options = {
-    responsive: true,
-    maintainAspectRatio: true,
-    plugins: {
-      legend: {
-        position: (isMobile ? 'bottom' : 'right') as 'bottom' | 'right',
-        labels: {
-          color: 'rgba(242, 239, 230, 0.75)',
-          font: {
-            family: '"IBM Plex Mono", monospace',
-            size: isMobile ? 10 : 11,
-          },
-          boxWidth: 10,
-          padding: isMobile ? 8 : 12,
-        },
-      },
-      tooltip: {
-        callbacks: {
-          label: (context: { label?: string; parsed?: number }) => {
-            const label = context.label || '';
-            const value = context.parsed || 0;
-            const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : '0.0';
-            return `${label}: ${value.toFixed(1)} pts (${percentage}%)`;
-          },
-        },
-      },
-    },
-  };
-
-  const sortedContributors = breakdownEntries
-    .map(([name, entry]) => ({
-      name,
-      score: entry.score || 0,
-      percentage: total > 0 ? ((entry.score || 0) / total) * 100 : 0,
-    }))
+/** "Who to blame": each team's share of the misery as a chunky striped bar. */
+export default function DepressionBreakdown({ data }: { data: DepressionData }) {
+  const rows = Object.entries(data.breakdown)
+    .map(([name, e]) => ({ name, score: e.score || 0 }))
     .sort((a, b) => b.score - a.score);
+  const max = Math.max(1, ...rows.map((r) => r.score));
+  const total = rows.reduce((s, r) => s + r.score, 0);
 
   return (
     <section>
-      <h2 className="section-title mb-1">Breakdown</h2>
-      <p className="label-caps mb-6">Score contributors</p>
-
-      <div className="grid md:grid-cols-2 gap-8 items-start border-t border-line pt-6">
-        <div className="flex justify-center">
-          <div className="w-full max-w-[220px] sm:max-w-[260px]">
-            <Doughnut data={chartData} options={options} />
-          </div>
-        </div>
-
-        <ul className="space-y-4">
-          {sortedContributors.map((contributor) => (
-            <li key={contributor.name}>
-              <div className="flex justify-between gap-3 text-sm mb-1.5">
-                <span className="text-ink truncate">{contributor.name}</span>
-                <span className="font-mono text-loss flex-shrink-0">
-                  {contributor.score.toFixed(1)}
+      <p className="kicker">Score contributors</p>
+      <h2 className="section-title">Who to blame</h2>
+      {rows.length === 0 ? (
+        <p className="mt-4">Nobody, for once.</p>
+      ) : (
+        <ul className="mt-6 space-y-4">
+          {rows.map((r, i) => (
+            <li key={r.name}>
+              <div className="flex items-baseline justify-between gap-3 mb-1.5">
+                <span className="font-semibold truncate">
+                  {r.name}
+                  {i === 0 && <span className="culprit-badge">#1 culprit</span>}
+                </span>
+                <span className="hand text-lg shrink-0">
+                  {total > 0 ? Math.round((r.score / total) * 100) : 0}% of the pain
                 </span>
               </div>
-              <div className="h-px w-full bg-line overflow-hidden">
+              <div className="blame-track">
                 <div
-                  className="h-full bg-led transition-all duration-500"
-                  style={{ width: `${contributor.percentage}%` }}
+                  className="blame-bar"
+                  style={{
+                    width: `${Math.max(6, (r.score / max) * 100)}%`,
+                    background: BAR_COLORS[i % BAR_COLORS.length],
+                    animationDelay: `${0.08 * i}s`,
+                  }}
+                  title={`${shortName(r.name)}: ${r.score.toFixed(1)} points`}
                 />
               </div>
-              <p className="label-caps mt-1 text-right">{contributor.percentage.toFixed(1)}%</p>
             </li>
           ))}
         </ul>
-      </div>
+      )}
     </section>
   );
 }
