@@ -70,7 +70,6 @@ export default function TeamCard({ team, activityLabel, index = 0 }: Props) {
         </div>
 
         {activityLabel && <p className="mt-3 text-xs text-ink/60 line-clamp-2">{activityLabel}</p>}
-        <span className="hand mt-auto pt-3 text-base text-ink/60">{open ? 'tap to close' : 'tap for the gory details'}</span>
       </button>
 
       {open && (

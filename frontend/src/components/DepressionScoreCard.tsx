@@ -38,10 +38,7 @@ export default function DepressionScoreCard({ data, teams }: Props) {
       >
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 grid lg:grid-cols-[1.05fr_0.95fr] gap-2 lg:gap-6 items-end">
           <div className="pb-6 lg:pb-32 pop-in">
-            <p className={`hand text-xl sm:text-2xl ${dark ? 'text-paper' : 'text-ink'}`}>
-              Today&apos;s emotional forecast
-            </p>
-            <h1 className="title-sticker mt-1 font-display text-[2.9rem] leading-[0.92] sm:text-7xl lg:text-[5.4rem]">
+            <h1 className="title-sticker font-display text-[2.9rem] leading-[0.92] sm:text-7xl lg:text-[5.4rem]">
               Depression
               <br />
               Dashboard
@@ -62,11 +59,7 @@ export default function DepressionScoreCard({ data, teams }: Props) {
               <MoodMeter score={data.score} className="w-[170px] sm:w-[210px]" />
               <div className="pb-1">
                 <p className="font-display text-5xl sm:text-6xl leading-none tabular-nums">{data.score.toFixed(1)}</p>
-                <p className="hand text-lg leading-tight mt-1">
-                  out of 100 on
-                  <br />
-                  the misery scale
-                </p>
+                <p className="hand text-xl leading-tight mt-1">out of 100</p>
               </div>
             </div>
 
