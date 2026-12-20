@@ -66,3 +66,6 @@ docs/
 docs/_setup/
 *.md
 !README.md
+
+# Generated at build time by scripts/build_static_api.py
+frontend/public/data/

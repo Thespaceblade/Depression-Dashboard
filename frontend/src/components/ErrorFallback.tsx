@@ -7,7 +7,7 @@ interface ErrorFallbackProps {
 
 export default function ErrorFallback({ error, onRetry }: ErrorFallbackProps) {
   const githubUrl = 'https://github.com/Thespaceblade/Depression-Dashboard';
-  const portfolioUrl = 'https://jasonindata.vercel.app';
+  const portfolioUrl = 'https://www.jasonindata.com';
   const linkedinUrl = 'https://www.linkedin.com/in/jasoncharwin';
 
   return (
