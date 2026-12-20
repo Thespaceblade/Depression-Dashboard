@@ -1,16 +1,7 @@
 {
-  "updated_at": "2026-12-20T03:04:23.570850+00:00",
+  "updated_at": "2026-12-20T11:27:20.898631+00:00",
   "source": "espn",
   "events": [
-    {
-      "date": "Today",
-      "datetime": "2026-12-20T01:00Z",
-      "team": "Dallas Mavericks",
-      "sport": "NBA",
-      "opponent": "Chicago Bulls",
-      "type": "game",
-      "is_home": true
-    },
     {
       "date": "Today",
       "datetime": "2026-12-20T21:25Z",
@@ -136,6 +127,15 @@
       "opponent": "Houston Rockets",
       "type": "game",
       "is_home": true
+    },
+    {
+      "date": "In 13 days",
+      "datetime": "2027-01-02T01:30Z",
+      "team": "Dallas Mavericks",
+      "sport": "NBA",
+      "opponent": "Houston Rockets",
+      "type": "game",
+      "is_home": false
     }
   ]
 }
