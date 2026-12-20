@@ -1,118 +1,109 @@
 import { useState } from 'react';
 import type { Team } from '../types';
 import { getTeamLogo } from '../utils/teamIcons';
-import { pointsToBorderColor } from '../utils/colors';
+import { effectOf } from '../mood';
 
 interface Props {
   team: Team;
   activityLabel?: string;
+  index?: number;
 }
 
-const streakTone = (result: string): string => {
-  if (result === 'W' || result === 'P1') return 'text-win';
-  if (result === 'L' || result === 'DNF') return 'text-loss';
-  if (result.startsWith('P')) return 'text-led';
-  return 'text-muted';
-};
+const TILTS = ['-1.2deg', '0.8deg', '-0.6deg', '1.3deg', '-1deg', '0.5deg'];
 
-export default function TeamCard({ team, activityLabel }: Props) {
-  const [expanded, setExpanded] = useState(false);
-  const teamLogo = getTeamLogo(team.name, team.sport);
-  const accent = pointsToBorderColor(team.depression_points ?? 0);
+/** One result as a little game ball: green check, red X, or a gold position. */
+function ResultBall({ result }: { result: string }) {
+  const win = result === 'W' || result === 'P1';
+  const loss = result === 'L' || result === 'DNF';
+  const bg = win ? '#6fd38a' : loss ? '#ff6b5b' : result.startsWith('P') ? '#ffcf3f' : '#e8e2d4';
+  const label = win ? 'Win' : loss ? (result === 'DNF' ? 'Did not finish' : 'Loss') : result;
+  return (
+    <span className="result-ball" style={{ background: bg }} title={label} aria-label={label}>
+      {win ? '✓' : loss ? '✕' : result.replace('P', '')}
+    </span>
+  );
+}
+
+export default function TeamCard({ team, activityLabel, index = 0 }: Props) {
+  const [open, setOpen] = useState(false);
+  const points = team.depression_points ?? 0;
+  const effect = effectOf(points);
+  const streak = (team.recent_streak || []).slice(0, 5);
+  const tagClass =
+    effect.tone === 'worse' ? 'bg-tomato text-white' : effect.tone === 'better' ? 'bg-grass text-ink' : 'bg-cloud text-ink';
 
   return (
     <article
-      className="border-t border-line cursor-pointer transition-colors duration-200 hover:bg-panel/60"
-      style={{ borderLeft: `3px solid ${accent}` }}
-      onClick={() => setExpanded(!expanded)}
+      className="sticker-card team-sticker bg-white flex flex-col"
+      style={{ ['--tilt' as string]: TILTS[index % TILTS.length], animationDelay: `${0.05 * index}s` }}
     >
-      <div className="px-3 sm:px-4 py-4 sm:py-5 flex items-start gap-3 sm:gap-4">
-        <div className="w-10 h-10 sm:w-11 sm:h-11 flex-shrink-0">{teamLogo}</div>
-
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <h3 className="font-display text-lg sm:text-xl uppercase tracking-wide text-ink truncate">
-              {team.name}
-            </h3>
-            <p className="font-mono text-xl sm:text-2xl tabular-nums text-ink">{team.record}</p>
+      <button type="button" className="text-left p-4 sm:p-5 flex-1 flex flex-col" onClick={() => setOpen(!open)} aria-expanded={open}>
+        <div className="flex items-start gap-3">
+          <div className="logo-badge">{getTeamLogo(team.name, team.sport)}</div>
+          <div className="min-w-0 flex-1">
+            <h3 className="font-display text-xl leading-tight">{team.name}</h3>
+            <span className="sport-pill">{team.sport}</span>
           </div>
-          <p className="label-caps mt-1">
-            {team.sport}
-            <span className="mx-2 text-line">/</span>
-            {team.win_percentage.toFixed(1)}%
-          </p>
-          {activityLabel && (
-            <p className="mt-2 text-xs text-muted line-clamp-2">{activityLabel}</p>
-          )}
-          {team.recent_streak && team.recent_streak.length > 0 && (
-            <p className="mt-2 font-mono text-sm tracking-[0.2em]">
-              {team.recent_streak.slice(0, 5).map((result, idx) => (
-                <span key={idx} className={streakTone(result)}>
-                  {result}
-                  {idx < Math.min(team.recent_streak.length, 5) - 1 ? ' ' : ''}
-                </span>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <p className="font-display text-[2rem] leading-none tabular-nums whitespace-nowrap">{team.record}</p>
+          {streak.length > 0 && (
+            <div className="flex gap-1" aria-label="Recent results, newest first">
+              {streak.map((r, i) => (
+                <ResultBall key={i} result={r} />
               ))}
-            </p>
+            </div>
           )}
         </div>
-      </div>
 
-      {expanded && (
-        <div className="px-3 sm:px-4 pb-5 pl-[3.25rem] sm:pl-[4.25rem] animate-panel-expand overflow-hidden">
-          <div className="space-y-2 text-sm text-muted border-t border-line pt-4">
+        <div className="mt-4 flex items-center justify-between gap-2">
+          <span className={`effect-tag ${tagClass}`}>
+            {effect.tone === 'worse' ? '☁' : effect.tone === 'better' ? '☀' : '〰'} {effect.label}
+          </span>
+          {effect.tone !== 'meh' && (
+            <span className="font-display text-lg tabular-nums">
+              {points > 0 ? '+' : '−'}
+              {Math.abs(points).toFixed(1)}
+            </span>
+          )}
+        </div>
+
+        {activityLabel && <p className="mt-3 text-xs text-ink/60 line-clamp-2">{activityLabel}</p>}
+        <span className="hand mt-auto pt-3 text-base text-ink/60">{open ? 'tap to close' : 'tap for the gory details'}</span>
+      </button>
+
+      {open && (
+        <div className="px-4 sm:px-5 pb-5 animate-panel-expand overflow-hidden">
+          <div className="dashed-rule pt-4 space-y-2 text-sm">
             <div className="flex justify-between gap-3">
-              <span className="label-caps">Depression points</span>
-              <span
-                className={`font-mono ${(team.depression_points ?? 0) >= 0 ? 'text-loss' : 'text-win'}`}
-              >
-                {(team.depression_points ?? 0) >= 0 ? '+' : ''}
-                {(team.depression_points ?? 0).toFixed(1)}
-              </span>
+              <span>Jason expected</span>
+              <span className="font-semibold">{team.jasons_expectations ?? team.expected_performance ?? '?'}/10</span>
             </div>
-            <div className="flex justify-between gap-3">
-              <span>Expected</span>
-              <span className="font-mono text-ink">{team.expected_performance || 'N/A'}/10</span>
-            </div>
-            {team.jasons_expectations != null && (
-              <div className="flex justify-between gap-3">
-                <span>Jason&apos;s expectations</span>
-                <span className="font-mono text-ink">{team.jasons_expectations}/10</span>
-              </div>
-            )}
             {team.championship_position != null && (
               <div className="flex justify-between gap-3">
                 <span>Championship</span>
-                <span className="font-mono text-ink">P{team.championship_position}</span>
+                <span className="font-semibold">P{team.championship_position}</span>
               </div>
             )}
             {team.recent_dnfs != null && team.recent_dnfs > 0 && (
-              <div className="flex justify-between gap-3 text-loss">
+              <div className="flex justify-between gap-3 text-tomato">
                 <span>Recent DNFs</span>
-                <span className="font-mono">{team.recent_dnfs}</span>
+                <span className="font-semibold">{team.recent_dnfs}</span>
               </div>
             )}
-            {Object.keys(team.breakdown).length > 0 && (
-              <div className="pt-2 space-y-1">
-                <p className="label-caps mb-2">Breakdown</p>
-                {Object.entries(team.breakdown).map(([key, value]) => (
-                  <div key={key} className="flex justify-between gap-3 text-xs">
-                    <span className="truncate mr-2">{key}</span>
-                    <span className={`font-mono flex-shrink-0 ${value >= 0 ? 'text-loss' : 'text-win'}`}>
-                      {value >= 0 ? '+' : ''}
-                      {value.toFixed(1)}
-                    </span>
-                  </div>
-                ))}
+            {Object.entries(team.breakdown).map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-3 text-xs">
+                <span className="truncate">{k}</span>
+                <span className={`font-semibold shrink-0 ${v >= 0 ? 'text-tomato' : 'text-grass-dark'}`}>
+                  {v >= 0 ? '+' : '−'}
+                  {Math.abs(v).toFixed(1)}
+                </span>
               </div>
-            )}
-            {team.notes && <p className="text-xs italic pt-1">{team.notes}</p>}
-            <p className="label-caps pt-2">{expanded ? 'Tap to collapse' : 'Tap for details'}</p>
+            ))}
+            {team.notes && <p className="hand text-lg pt-1">{team.notes}</p>}
           </div>
         </div>
-      )}
-
-      {!expanded && (
-        <p className="px-3 sm:px-4 pb-3 pl-[3.25rem] sm:pl-[4.25rem] label-caps">Tap for details</p>
       )}
     </article>
   );
