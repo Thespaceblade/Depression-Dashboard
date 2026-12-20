@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-19T20:46:01.527713+00:00",
+  "updated_at": "2026-12-20T03:04:23.865406+00:00",
   "source": "espn",
   "games": [
+    {
+      "datetime": "2026-12-19T19:45Z",
+      "team": "North Carolina Tar Heels",
+      "sport": "NCAA Basketball",
+      "result": "L",
+      "type": "game",
+      "opponent": "Kentucky Wildcats",
+      "team_score": 74,
+      "opponent_score": 105,
+      "score_margin": 31,
+      "is_home": true,
+      "is_overtime": false
+    },
     {
       "datetime": "2026-12-19T00:00Z",
       "team": "Golden State Warriors",
@@ -194,19 +207,6 @@
       "team_score": 82,
       "opponent_score": 83,
       "score_margin": 1,
-      "is_home": true,
-      "is_overtime": false
-    },
-    {
-      "datetime": "2026-11-28T00:00Z",
-      "team": "North Carolina Tar Heels",
-      "sport": "NCAA Basketball",
-      "result": "L",
-      "type": "game",
-      "opponent": "West Virginia Mountaineers",
-      "team_score": 59,
-      "opponent_score": 72,
-      "score_margin": 13,
       "is_home": true,
       "is_overtime": false
     },
