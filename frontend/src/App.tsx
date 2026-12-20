@@ -126,7 +126,6 @@ function App() {
 
         {sortedTeams.length > 0 && (
           <section>
-            <p className="kicker">Most recent action first</p>
             <h2 className="section-title">The usual suspects</h2>
             <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
               {sortedTeams.map(({ team, activityLabel }, i) => (
@@ -144,18 +143,6 @@ function App() {
         {upcomingEventsData && upcomingEventsData.events.length > 0 && (
           <UpcomingEvents events={upcomingEventsData.events} teams={teams} />
         )}
-
-        <footer className="dashed-rule pt-10 pb-4 text-center">
-          <p className="font-display text-2xl">Depression Dashboard</p>
-          <p className="hand text-xl mt-1">
-            built with love and an unhealthy attachment to the Cowboys
-          </p>
-          {depressionData && (
-            <p className="mt-3 inline-block sport-pill">
-              currently {depressionData.score.toFixed(1)} · {depressionData.level}
-            </p>
-          )}
-        </footer>
       </main>
     </div>
   );

@@ -40,7 +40,7 @@
   .font-receipt { font-family: 'Courier Prime', ui-monospace, monospace; }
 
   .kicker { @apply hand text-xl text-ink/70 leading-none; }
-  .section-title { @apply font-display text-4xl sm:text-5xl leading-none mt-1; }
+  .section-title { @apply font-display text-4xl sm:text-5xl leading-none; }
 
   .title-sticker {
     color: #fff;
