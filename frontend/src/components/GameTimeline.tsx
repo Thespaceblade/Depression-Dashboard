@@ -8,7 +8,6 @@ export default function GameTimeline({ games, level }: { games: Game[]; level?: 
 
   return (
     <section>
-      <p className="kicker">Verified games only</p>
       <h2 className="section-title">The receipts</h2>
       <div className="receipt mt-6">
         <div className="text-center">

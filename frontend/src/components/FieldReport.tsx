@@ -33,20 +33,15 @@ export default function FieldReport({ score, level }: { score: number; level: st
       >
         <span className="tape tape-l" aria-hidden="true" />
         <span className="tape tape-r" aria-hidden="true" />
-        <img src={src} alt={`Jason, looking ${mood.title.toLowerCase()}`} className="block w-[190px] h-[220px] sm:w-[210px] sm:h-[240px] object-cover" />
+        <img src={src} alt={`Reaction photo: ${mood.title.toLowerCase()}`} className="block w-[190px] h-[220px] sm:w-[210px] sm:h-[240px] object-cover" />
         <span className="hand block text-center text-xl mt-2 text-ink">actual footage ✶ right now</span>
       </button>
 
       <div>
-        <p className="kicker">Live from the couch</p>
         <h2 className="section-title">Field report</h2>
         <div className="speech-bubble mt-5 max-w-xl">
           <p className="hand text-2xl sm:text-3xl leading-snug">&ldquo;{mood.monologue}&rdquo;</p>
         </div>
-        <p className="mt-6 text-sm text-ink/70 max-w-md">
-          A real photo of Jason at roughly this level of {mood.title.toLowerCase()}.
-          {photos.length > 1 ? ' Tap it for another one.' : ''}
-        </p>
       </div>
     </section>
   );
