@@ -1,95 +1,40 @@
 import type { DepressionData, TeamsData, RecentGamesData, UpcomingEventsData } from './types';
 
 /**
- * Prefer same-origin Vercel `/api/*`.
- * Ignore stale VITE_API_URL values that still point at the dead Railway host.
+ * The dashboard is a static site. scripts/build_static_api.py runs each
+ * handler in api/ at build time and saves its answer to /data/<name>.json.
+ * The source data refreshes every 6 hours (auto-update GitHub Action), and
+ * each refresh redeploys the site.
  */
-function resolveApiBase(): string {
-  const raw = String(import.meta.env.VITE_API_URL ?? '')
-    .trim()
-    .replace(/\/$/, '');
-  if (!raw) return '';
-  if (/railway\.app/i.test(raw)) {
-    console.warn(
-      'Ignoring VITE_API_URL pointing at Railway; using same-origin Vercel APIs.',
-    );
-    return '';
-  }
-  return raw;
-}
-
-const API_BASE = resolveApiBase();
-
-async function handleApiError(response: Response, action: string): Promise<never> {
-  let errorMessage = `Failed to ${action} (${response.status})`;
-  if (response.status === 502 || response.status === 503) {
-    errorMessage = `API is unavailable (${response.status}). Check the Vercel deployment.`;
-  } else {
-    try {
-      const errorData = await response.json();
-      if (errorData.message) {
-        errorMessage = `${errorMessage}: ${errorData.message}`;
-      }
-    } catch {
-      // Ignore JSON parse errors
-    }
-  }
-  throw new Error(errorMessage);
-}
-
-export async function fetchDepression(): Promise<DepressionData> {
-  const response = await fetch(`${API_BASE}/api/depression`);
+async function getJson<T>(name: string, action: string): Promise<T> {
+  const response = await fetch(`/data/${name}.json`, { cache: 'no-cache' });
   if (!response.ok) {
-    await handleApiError(response, 'fetch depression data');
+    throw new Error(`Failed to ${action} (${response.status})`);
   }
   return response.json();
 }
 
-export async function fetchTeams(): Promise<TeamsData> {
-  const response = await fetch(`${API_BASE}/api/teams`);
-  if (!response.ok) {
-    await handleApiError(response, 'fetch teams data');
-  }
-  return response.json();
-}
-
-export async function fetchRecentGames(): Promise<RecentGamesData> {
-  const response = await fetch(`${API_BASE}/api/recent-games`);
-  if (!response.ok) {
-    await handleApiError(response, 'fetch recent games');
-  }
-  return response.json();
-}
-
-export async function fetchUpcomingEvents(): Promise<UpcomingEventsData> {
-  const response = await fetch(`${API_BASE}/api/upcoming-events`);
-  if (!response.ok) {
-    await handleApiError(response, 'fetch upcoming events');
-  }
-  return response.json();
-}
+export const fetchDepression = () => getJson<DepressionData>('depression', 'fetch depression data');
+export const fetchTeams = () => getJson<TeamsData>('teams', 'fetch teams data');
+export const fetchRecentGames = () => getJson<RecentGamesData>('recent-games', 'fetch recent games');
+export const fetchUpcomingEvents = () =>
+  getJson<UpcomingEventsData>('upcoming-events', 'fetch upcoming events');
 
 export type RefreshResult = {
   success: boolean;
   refreshed: boolean;
-  mode?: 'cron_only' | 'live' | string;
+  mode?: 'scheduled' | string;
   message?: string;
-  note?: string;
   timestamp?: string;
 };
 
+/** Nothing to refresh on the server: the button just re-reads the data files. */
 export async function refreshData(): Promise<RefreshResult> {
-  const response = await fetch(`${API_BASE}/api/refresh`, { method: 'POST' });
-  if (!response.ok) {
-    await handleApiError(response, 'refresh data');
-  }
-  const data = await response.json();
   return {
-    success: Boolean(data.success),
-    refreshed: Boolean(data.refreshed),
-    mode: data.mode,
-    message: data.message,
-    note: data.note,
-    timestamp: data.timestamp,
+    success: true,
+    refreshed: false,
+    mode: 'scheduled',
+    message: 'Dashboard reloaded. Sports records update every 6 hours.',
+    timestamp: new Date().toISOString(),
   };
 }

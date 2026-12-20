@@ -1,0 +1,56 @@
+name: Deploy to Azure Static Web Apps
+
+# Builds the dashboard as a static site: scripts/build_static_api.py saves
+# each API answer to frontend/public/data/*.json, then Vite builds frontend/.
+# Runs on pushes to main and after every data refresh (the auto-update
+# workflow's own commits don't trigger push workflows).
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Auto Update Sports Data"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: azure-static-web-apps
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Save API answers as JSON
+        run: |
+          pip install requests python-dateutil pytz espn-api
+          python scripts/build_static_api.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: frontend/dist
+          skip_app_build: true
+          skip_api_build: true
