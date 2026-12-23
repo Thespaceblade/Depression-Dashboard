@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T04:17:35.066037+00:00",
+  "updated_at": "2026-12-23T12:56:38.258801+00:00",
   "source": "espn",
   "games": [
     {
@@ -9,9 +9,9 @@
       "result": "W",
       "type": "game",
       "opponent": "Golden State Warriors",
-      "team_score": 34,
-      "opponent_score": 32,
-      "score_margin": 2,
+      "team_score": 128,
+      "opponent_score": 118,
+      "score_margin": 10,
       "is_home": false,
       "is_overtime": false
     },
@@ -22,9 +22,9 @@
       "result": "L",
       "type": "game",
       "opponent": "Dallas Mavericks",
-      "team_score": 32,
-      "opponent_score": 34,
-      "score_margin": 2,
+      "team_score": 118,
+      "opponent_score": 128,
+      "score_margin": 10,
       "is_home": true,
       "is_overtime": false
     },
