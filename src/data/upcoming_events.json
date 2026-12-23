@@ -1,25 +1,7 @@
 {
-  "updated_at": "2026-12-23T04:17:34.405710+00:00",
+  "updated_at": "2026-12-23T12:56:38.012115+00:00",
   "source": "espn",
   "events": [
-    {
-      "date": "Today",
-      "datetime": "2026-12-23T03:30Z",
-      "team": "Dallas Mavericks",
-      "sport": "NBA",
-      "opponent": "Golden State Warriors",
-      "type": "game",
-      "is_home": false
-    },
-    {
-      "date": "Today",
-      "datetime": "2026-12-23T03:30Z",
-      "team": "Golden State Warriors",
-      "sport": "NBA",
-      "opponent": "Dallas Mavericks",
-      "type": "game",
-      "is_home": true
-    },
     {
       "date": "Tomorrow",
       "datetime": "2026-12-24T03:00Z",
@@ -136,6 +118,24 @@
       "opponent": "Brooklyn Nets",
       "type": "game",
       "is_home": true
+    },
+    {
+      "date": "In 11 days",
+      "datetime": "2027-01-03T18:00Z",
+      "team": "Dallas Cowboys",
+      "sport": "NFL",
+      "opponent": "New York Giants",
+      "type": "game",
+      "is_home": true
+    },
+    {
+      "date": "In 13 days",
+      "datetime": "2027-01-05T01:00Z",
+      "team": "Dallas Mavericks",
+      "sport": "NBA",
+      "opponent": "New Orleans Pelicans",
+      "type": "game",
+      "is_home": false
     }
   ]
 }
