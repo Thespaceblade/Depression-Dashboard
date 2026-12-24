@@ -59,7 +59,7 @@
       "name": "Dallas Mavericks",
       "sport": "NBA",
       "record": {
-        "wins": 17,
+        "wins": 18,
         "losses": 11,
         "ties": 0
       },
@@ -72,7 +72,7 @@
       ],
       "recent_rivalry_losses": [],
       "recent_streak": [
-        "L",
+        "W",
         "W",
         "W",
         "L",
@@ -115,7 +115,7 @@
       "sport": "NBA",
       "record": {
         "wins": 15,
-        "losses": 14,
+        "losses": 15,
         "ties": 0
       },
       "expected_performance": 6,
@@ -128,8 +128,8 @@
       "recent_rivalry_losses": [],
       "recent_streak": [
         "L",
-        "W",
         "L",
+        "W",
         "L",
         "L"
       ],
