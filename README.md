@@ -1,6 +1,14 @@
-# Depression Dashboard
+<h1 align="center">Depression Dashboard</h1>
 
-A web dashboard that calculates and visualizes depression levels based on favorite sports teams' performance. Tracks NFL, NBA, MLB, NCAA, F1, and fantasy teams with automatic data fetching and real-time updates.
+<p align="center">How is Jason feeling today? Depends who won.</p>
+
+<p align="center">
+  <a href="https://depressiondashboard.jasonindata.com"><b>See today's mood</b></a>
+</p>
+
+<a href="https://depressiondashboard.jasonindata.com"><img src=".github/images/home.jpg" width="100%" alt="Depression Dashboard"></a>
+
+It follows my favorite teams across the NFL, NBA, MLB, college sports, F1 and fantasy, and turns their results into one depression score. Scores update on their own through GitHub Actions.
 
 ## Features
 
