@@ -1,4 +1,10 @@
-<h1 align="center">Depression Dashboard</h1>
+<a href="https://depressiondashboard.jasonindata.com">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/images/cover.jpg">
+    <source type="image/avif" srcset=".github/images/cover.avif">
+    <img src=".github/images/cover.webp" width="100%" alt="Depression Dashboard: my mood, calculated from my sports teams">
+  </picture>
+</a>
 
 <p align="center">How is Jason feeling today? Depends who won.</p>
 
