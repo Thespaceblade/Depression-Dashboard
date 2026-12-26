@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-26T04:01:18.942021+00:00",
+  "updated_at": "2026-12-26T12:12:57.905327+00:00",
   "source": "espn",
   "games": [
+    {
+      "datetime": "2026-12-26T03:30Z",
+      "team": "Golden State Warriors",
+      "sport": "NBA",
+      "result": "L",
+      "type": "game",
+      "opponent": "Denver Nuggets",
+      "team_score": 108,
+      "opponent_score": 116,
+      "score_margin": 8,
+      "is_home": true,
+      "is_overtime": false
+    },
     {
       "datetime": "2026-12-24T03:30Z",
       "team": "Golden State Warriors",
@@ -155,19 +168,6 @@
       "team_score": 124,
       "opponent_score": 118,
       "score_margin": 6,
-      "is_home": false,
-      "is_overtime": false
-    },
-    {
-      "datetime": "2026-12-17T00:00Z",
-      "team": "Golden State Warriors",
-      "sport": "NBA",
-      "result": "L",
-      "type": "game",
-      "opponent": "Indiana Pacers",
-      "team_score": 106,
-      "opponent_score": 129,
-      "score_margin": 23,
       "is_home": false,
       "is_overtime": false
     },
