@@ -16,6 +16,10 @@ export interface Team {
   notes?: string;
   championship_position?: number;
   recent_dnfs?: number;
+  /** Points this team adds to (or takes off) the overall score. */
+  mood_impact?: number;
+  /** 1 while the season is on, fading toward 0 after it ends. */
+  season_fade?: number;
 }
 
 export interface DepressionData {
@@ -25,6 +29,7 @@ export interface DepressionData {
   emoji: string;
   breakdown: Record<string, {
     score: number;
+    mood_impact?: number;
     details?: Record<string, number>;
     record?: string;
     position?: string;

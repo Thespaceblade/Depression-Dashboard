@@ -53,12 +53,9 @@ function App() {
     `${name.toLowerCase()}|${sport.toLowerCase()}`;
 
   const activityMap = useMemo(() => {
-    if (!gamesData?.games) return new Map<string, { label: string; order: number }>();
+    const map = new Map<string, string>();
 
-    const map = new Map<string, { label: string; order: number }>();
-    const total = gamesData.games.length;
-
-    gamesData.games.forEach((game, index) => {
+    gamesData?.games.forEach((game) => {
       const key = teamKey(game.team, game.sport);
       if (map.has(key)) return;
 
@@ -67,10 +64,7 @@ function App() {
       if (game.result && game.result !== '?') labelParts.push(`Result: ${game.result}`);
       if (game.opponent) labelParts.push(`vs ${game.opponent}`);
 
-      map.set(key, {
-        label: labelParts.join(' • ') || 'Recent action logged',
-        order: total - index,
-      });
+      map.set(key, labelParts.join(' • ') || 'Recent action logged');
     });
 
     return map;
@@ -82,19 +76,16 @@ function App() {
     return teamsData.teams
       .map((team, index) => {
         const key = teamKey(team.name, team.sport);
-        const activity = activityMap.get(key);
 
         return {
           team,
-          activityLabel: activity?.label,
-          order: activity?.order ?? 0,
+          activityLabel: activityMap.get(key),
+          impact: Math.abs(team.mood_impact ?? 0),
           fallbackIndex: index,
         };
       })
-      .sort((a, b) => {
-        if (b.order === a.order) return a.fallbackIndex - b.fallbackIndex;
-        return b.order - a.order;
-      });
+      // Whoever moves the mood most goes first, for better or worse
+      .sort((a, b) => b.impact - a.impact || a.fallbackIndex - b.fallbackIndex);
   }, [teamsData, activityMap]);
 
   if (loading && !depressionData) {

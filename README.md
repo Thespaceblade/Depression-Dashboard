@@ -161,7 +161,7 @@ Time-weighted: Recent events have more impact than older ones using exponential 
 
 Opponent context: Losing to bad teams multiplies points, losing to good teams reduces them.
 
-Offseason multiplier: Teams in offseason contribute only 1% of normal impact.
+Season fade: Once a season ends, its pull on the score halves every 30 days, so last season matters less and less.
 
 ## Configuration
 

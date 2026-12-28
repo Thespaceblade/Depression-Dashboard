@@ -72,6 +72,7 @@ def get_teams():
     try:
         calc = get_calculator()
         teams_data = []
+        mood_impacts = calc.calculate_total_depression()["mood_impacts"]
         
         # Get team data
         for team in calc.teams:
@@ -88,6 +89,8 @@ def get_teams():
                 "win_percentage": win_percentage,
                 "recent_streak": team.recent_streak,
                 "depression_points": round(team_result["score"], 1),
+                "mood_impact": round(mood_impacts[(team.name, team.sport)], 2),
+                "season_fade": round(team_result.get("season_fade", 1.0), 3),
                 "breakdown": team_result["breakdown"],
                 "expected_performance": team.expected_performance,
                 "jasons_expectations": team.jasons_expectations,
@@ -109,6 +112,8 @@ def get_teams():
                 "win_percentage": (calc.f1_driver.recent_races.count("W") / len(calc.f1_driver.recent_races) * 100) if calc.f1_driver.recent_races else 0,
                 "recent_streak": calc.f1_driver.recent_races,
                 "depression_points": round(f1_result["score"], 1),
+                "mood_impact": round(mood_impacts[(calc.f1_driver.name, "F1")], 2),
+                "season_fade": round(f1_result.get("season_fade", 1.0), 3),
                 "breakdown": f1_result["breakdown"],
                 "championship_position": calc.f1_driver.championship_position,
                 "recent_dnfs": calc.f1_driver.recent_dnfs,
@@ -129,6 +134,8 @@ def get_teams():
                 "win_percentage": round((calc.fantasy_team.wins / (calc.fantasy_team.wins + calc.fantasy_team.losses) * 100), 1) if (calc.fantasy_team.wins + calc.fantasy_team.losses) > 0 else 0,
                 "recent_streak": calc.fantasy_team.recent_streak,
                 "depression_points": round(fantasy_result["score"], 1),
+                "mood_impact": round(mood_impacts[(calc.fantasy_team.name, "Fantasy")], 2),
+                "season_fade": round(fantasy_result.get("season_fade", 1.0), 3),
                 "breakdown": fantasy_result["breakdown"],
                 "expected_performance": calc.fantasy_team.expected_performance,
                 "jasons_expectations": calc.fantasy_team.jasons_expectations

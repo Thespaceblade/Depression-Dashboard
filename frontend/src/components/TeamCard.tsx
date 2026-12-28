@@ -11,6 +11,8 @@ interface Props {
 
 const TILTS = ['-1.2deg', '0.8deg', '-0.6deg', '1.3deg', '-1deg', '0.5deg'];
 
+const fadeLabel = (fade: number) => (fade < 0.01 ? 'under 1%' : `${Math.round(fade * 100)}%`);
+
 /** One result as a little game ball: green check, red X, or a gold position. */
 function ResultBall({ result }: { result: string }) {
   const win = result === 'W' || result === 'P1';
@@ -69,6 +71,9 @@ export default function TeamCard({ team, activityLabel, index = 0 }: Props) {
           )}
         </div>
 
+        {team.season_fade != null && team.season_fade < 0.99 && (
+          <p className="mt-3 text-xs text-ink/60">Last season, fading. Counts {fadeLabel(team.season_fade)} now.</p>
+        )}
         {activityLabel && <p className="mt-3 text-xs text-ink/60 line-clamp-2">{activityLabel}</p>}
       </button>
 

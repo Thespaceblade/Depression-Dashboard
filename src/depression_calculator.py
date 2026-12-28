@@ -6,7 +6,7 @@ Calculates depression level based on favorite teams' performance
 
 import json
 import argparse
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Dict, List, Optional, Tuple
 from dataclasses import dataclass, field
 import math
@@ -90,6 +90,57 @@ def get_event_timestamps(events: List[str], days_back: int = 5) -> List[Tuple[st
     return result
 
 
+# Usual first and last day of each season, as (month, day).
+SEASONS = {
+    "MLB": ((3, 25), (11, 2)),
+    "NFL": ((9, 4), (2, 14)),
+    "NBA": ((10, 20), (6, 20)),
+    "NCAA Basketball": ((11, 3), (4, 8)),
+    "NCAA Football": ((8, 28), (1, 20)),
+    "F1": ((3, 5), (12, 7)),
+    "Fantasy": ((9, 4), (1, 5)),
+}
+
+# After a season ends, its hold on the mood halves every this many days.
+FADE_HALF_LIFE_DAYS = 30.0
+
+
+def days_since_season_ended(sport: str, today: date = None, season_year: int = None) -> int:
+    """
+    Days since the season these results came from ended. 0 while it is still on.
+
+    season_year is the year the season started, for results that may be a whole
+    season old. Without it, results are assumed to be from the latest season.
+    """
+    if sport not in SEASONS:
+        return 0
+    today = today or date.today()
+    start, end = SEASONS[sport]
+    crosses_new_year = end < start
+
+    if season_year is None:
+        season_year = today.year if (today.month, today.day) >= start else today.year - 1
+    end_date = date(season_year + (1 if crosses_new_year else 0), *end)
+    return max(0, (today - end_date).days)
+
+
+def season_fade(sport: str, today: date = None, season_year: int = None) -> float:
+    """How much a season still matters: 1.0 while it is on, then fading toward 0."""
+    return 0.5 ** (days_since_season_ended(sport, today, season_year) / FADE_HALF_LIFE_DAYS)
+
+
+def apply_season_fade(result: Dict, sport: str, season_year: int = None) -> Dict:
+    """Fade a finished season's points, keeping the unfaded score for the average."""
+    fade = season_fade(sport, season_year=season_year)
+    full_score = result["score"]
+    result["full_score"] = full_score
+    result["season_fade"] = fade
+    result["score"] = full_score * fade
+    if abs(result["score"] - full_score) >= 0.05:
+        result["breakdown"]["Last season fading"] = result["score"] - full_score
+    return result
+
+
 @dataclass
 class Team:
     """Represents a sports team"""
@@ -151,31 +202,8 @@ class Team:
     current_lose_streak: int = 0  # Current losing streak
     
     def is_in_offseason(self) -> bool:
-        """Check if team is currently in offseason based on sport and date"""
-        from datetime import datetime
-        current_month = datetime.now().month
-        current_date = datetime.now()
-        
-        if self.sport == "MLB":
-            # MLB season: March/April - October
-            # Offseason: November - February
-            return current_month in [11, 12, 1, 2]
-        elif self.sport == "NFL":
-            # NFL season: September - February (playoffs)
-            # Offseason: March - August
-            return current_month in [3, 4, 5, 6, 7, 8]
-        elif self.sport == "NBA":
-            # NBA season: October - June
-            # Offseason: July - September
-            return current_month in [7, 8, 9]
-        elif self.sport in ["NCAA Basketball", "NCAA Football"]:
-            # College basketball: November - April
-            # College football: August - January
-            if self.sport == "NCAA Basketball":
-                return current_month in [5, 6, 7, 8, 9, 10]
-            else:  # NCAA Football
-                return current_month in [2, 3, 4, 5, 6, 7]
-        return False
+        """Check if this sport's season is over"""
+        return days_since_season_ended(self.sport) > 0
     
     def calculate_depression(self) -> Dict[str, float]:
         """Calculate depression contribution from this team"""
@@ -196,9 +224,6 @@ class Team:
         
         # Check if in offseason
         self.is_offseason = self.is_in_offseason()
-        
-        # If in offseason, drastically reduce impact (only 1% of normal - hardly any impact)
-        offseason_multiplier = 0.01 if self.is_offseason else 1.0
         
         total_games = self.wins + self.losses
         if total_games == 0:
@@ -629,19 +654,12 @@ class Team:
                     score += streak_bonus
                     breakdown[f"Recent Consecutive Wins (minimal)"] = streak_bonus
         
-        # Apply offseason multiplier to final score
-        final_score = score * offseason_multiplier
-        
-        # Update breakdown values if in offseason
-        if self.is_offseason and score > 0:
-            breakdown["Offseason (reduced impact)"] = final_score - score
-        
-        return {
-            "score": final_score,
+        return apply_season_fade({
+            "score": score,
             "breakdown": breakdown,
             "win_pct": win_pct,
             "expected_win_pct": expected_win_pct
-        }
+        }, self.sport)
 
 
 @dataclass
@@ -798,10 +816,7 @@ class F1Driver:
                 score += race_penalty
                 breakdown["Recent Poor Results"] = race_penalty
         
-        return {
-            "score": score,
-            "breakdown": breakdown
-        }
+        return apply_season_fade({"score": score, "breakdown": breakdown}, "F1")
 
 
 @dataclass
@@ -814,6 +829,7 @@ class FantasyTeam:
     jasons_expectations: int
     recent_streak: List[str]
     recent_streak_timestamps: List[str] = field(default_factory=list)  # ISO format dates
+    season_year: Optional[int] = None  # Year this season started
     
     def calculate_depression(self) -> Dict[str, float]:
         """Calculate depression contribution from fantasy team"""
@@ -904,10 +920,7 @@ class FantasyTeam:
                 if streak_penalty > 0:
                     breakdown[f"Fantasy Losing Streak ({consecutive_losses}, time-weighted)"] = streak_penalty
         
-        return {
-            "score": score,
-            "breakdown": breakdown
-        }
+        return apply_season_fade({"score": score, "breakdown": breakdown}, "Fantasy", self.season_year)
 
 
 class DepressionCalculator:
@@ -1156,7 +1169,8 @@ class DepressionCalculator:
                     losses=int(record.get("losses", 0)),
                     expected_performance=fantasy_data.get("expected_performance", 5),
                     jasons_expectations=fantasy_data.get("jasons_expectations", 5),
-                    recent_streak=fantasy_data.get("recent_streak", [])
+                    recent_streak=fantasy_data.get("recent_streak", []),
+                    season_year=fantasy_data.get("espn", {}).get("year")
                 )
             except Exception as e:
                 print(f"Error loading fantasy team: {e}")
@@ -1191,7 +1205,8 @@ class DepressionCalculator:
             losses=int(team_data["losses"]),
             expected_performance=fantasy_data.get("expected_performance", 5),
             jasons_expectations=fantasy_data.get("jasons_expectations", 5),
-            recent_streak=team_data.get("recent_streak", [])
+            recent_streak=team_data.get("recent_streak", []),
+            season_year=int(year)
         )
         
         print(f"✓ Loaded fantasy team '{team_data['name']}' from ESPN API")
@@ -1219,89 +1234,56 @@ class DepressionCalculator:
         Each team/entity contributes a score from 0-100, then they're averaged together
         proportionally based on interest_level. This ensures all teams work together
         and the final score is always 0-100."""
-        breakdown = {}
-        scaled_scores = []  # List of (scaled_score, weight) tuples
-        total_weight = 0.0
-        
         # Range for scaling individual team scores to 0-100
         # Based on realistic per-team contribution ranges
         MIN_RAW_SCORE = -50.0  # Best possible for a single team
         MAX_RAW_SCORE = 100.0  # Worst possible for a single team
         
-        # Team contributions - scale each to 0-100 first
+        def scale(raw):
+            return max(0.0, min(100.0, (raw - MIN_RAW_SCORE) / (MAX_RAW_SCORE - MIN_RAW_SCORE) * 100.0))
+        
+        # Where the score sits when nobody is helping or hurting
+        neutral = scale(0.0)
+        
+        # (name, sport, record label, interest, result) for everyone Jason follows
+        entries = []
         for team in self.teams:
-            result = team.calculate_depression()
-            team_raw_score = result["score"]
-            
-            # Scale this team's raw score to 0-100
-            team_scaled = ((team_raw_score - MIN_RAW_SCORE) / (MAX_RAW_SCORE - MIN_RAW_SCORE)) * 100.0
-            team_scaled = max(0.0, min(100.0, team_scaled))  # Clamp to [0, 100]
-            
-            # Weight by interest_level (teams you care more about have more impact)
-            weight = team.interest_level
-            scaled_scores.append((team_scaled, weight))
-            total_weight += weight
-            
-            # Store in breakdown (show scaled score for consistency)
-            if team_raw_score != 0:
-                breakdown[team.name] = {
-                    "score": team_scaled,  # Show scaled score in breakdown
-                    "raw_score": team_raw_score,  # Keep raw for reference
-                    "details": result["breakdown"],
-                    "record": f"{team.wins}-{team.losses}" + (f"-{team.ties}" if hasattr(team, 'ties') and team.ties > 0 else "")
-                }
-        
-        # F1 contribution - scale to 0-100
+            record = f"{team.wins}-{team.losses}" + (f"-{team.ties}" if team.ties > 0 else "")
+            entries.append((team.name, team.sport, {"record": record}, team.interest_level, team.calculate_depression()))
         if self.f1_driver:
-            result = self.f1_driver.calculate_depression()
-            f1_raw_score = result["score"]
-            
-            # Scale F1 score to 0-100
-            f1_scaled = ((f1_raw_score - MIN_RAW_SCORE) / (MAX_RAW_SCORE - MIN_RAW_SCORE)) * 100.0
-            f1_scaled = max(0.0, min(100.0, f1_scaled))  # Clamp to [0, 100]
-            
-            # F1 gets full weight (interest_level = 1.0)
-            weight = 1.0
-            scaled_scores.append((f1_scaled, weight))
-            total_weight += weight
-            
-            if f1_raw_score != 0:
-                breakdown[self.f1_driver.name] = {
-                    "score": f1_scaled,  # Show scaled score
-                    "raw_score": f1_raw_score,  # Keep raw for reference
-                    "details": result["breakdown"],
-                    "position": f"P{self.f1_driver.championship_position}"
-                }
-        
-        # Fantasy contribution - scale to 0-100
+            position = {"position": f"P{self.f1_driver.championship_position}"}
+            entries.append((self.f1_driver.name, "F1", position, 1.0, self.f1_driver.calculate_depression()))
         if self.fantasy_team:
-            result = self.fantasy_team.calculate_depression()
-            fantasy_raw_score = result["score"]
-            
-            # Scale fantasy score to 0-100
-            fantasy_scaled = ((fantasy_raw_score - MIN_RAW_SCORE) / (MAX_RAW_SCORE - MIN_RAW_SCORE)) * 100.0
-            fantasy_scaled = max(0.0, min(100.0, fantasy_scaled))  # Clamp to [0, 100]
-            
-            # Fantasy gets full weight
-            weight = 1.0
-            scaled_scores.append((fantasy_scaled, weight))
-            total_weight += weight
-            
-            if fantasy_raw_score != 0:
-                breakdown[self.fantasy_team.name] = {
-                    "score": fantasy_scaled,  # Show scaled score
-                    "raw_score": fantasy_raw_score,  # Keep raw for reference
-                    "details": result["breakdown"],
-                    "record": f"{self.fantasy_team.wins}-{self.fantasy_team.losses}"
-                }
+            record = {"record": f"{self.fantasy_team.wins}-{self.fantasy_team.losses}"}
+            entries.append((self.fantasy_team.name, "Fantasy", record, 1.0, self.fantasy_team.calculate_depression()))
         
-        # Calculate weighted average of all scaled scores
-        if total_weight > 0 and len(scaled_scores) > 0:
-            weighted_sum = sum(score * weight for score, weight in scaled_scores)
-            final_score = weighted_sum / total_weight
-        else:
-            # No teams/entities, default to neutral
-            final_score = 50.0
+        # A finished season keeps its score but counts for less and less
+        weights = [interest * result.get("season_fade", 1.0) for _, _, _, interest, result in entries]
+        total_weight = sum(weights)
+        names = [entry[0] for entry in entries]
+        
+        breakdown = {}
+        mood_impacts = {}
+        final_score = neutral if entries else 50.0
+        for (name, sport, label, _, result), weight in zip(entries, weights):
+            full_score = result.get("full_score", result["score"])
+            scaled = scale(full_score)
+            # How far this team alone moves the final score
+            impact = (scaled - neutral) * weight / total_weight if total_weight > 0 else 0.0
+            final_score += impact
+            mood_impacts[(name, sport)] = impact
+            
+            if full_score != 0:
+                # UNC football and basketball share a name, so add the sport
+                key = f"{name} ({sport})" if names.count(name) > 1 else name
+                breakdown[key] = {
+                    "score": scaled,
+                    "raw_score": result["score"],
+                    "mood_impact": impact,
+                    "season_fade": result.get("season_fade", 1.0),
+                    "details": result["breakdown"],
+                    **label
+                }
         
         # Ensure final score is in [0, 100] range
         final_score = max(0.0, min(100.0, final_score))
@@ -1316,6 +1298,7 @@ class DepressionCalculator:
         return {
             "total_score": final_score,  # Weighted average of scaled scores (0-100)
             "breakdown": breakdown,
+            "mood_impacts": mood_impacts,  # (name, sport) -> points added to or taken off total_score
             "raw_score": raw_score_sum  # Sum of raw scores for reference
         }
     
