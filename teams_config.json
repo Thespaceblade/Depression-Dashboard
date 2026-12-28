@@ -5,7 +5,7 @@
       "sport": "NFL",
       "record": {
         "wins": 5,
-        "losses": 9,
+        "losses": 10,
         "ties": 0
       },
       "expected_performance": 8,
@@ -20,8 +20,8 @@
         "L",
         "L",
         "L",
-        "W",
-        "L"
+        "L",
+        "W"
       ],
       "recent_opponents": [],
       "recent_opponent_records": [],
