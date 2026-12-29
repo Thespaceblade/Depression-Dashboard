@@ -1,16 +1,7 @@
 {
-  "updated_at": "2026-12-29T01:24:19.191146+00:00",
+  "updated_at": "2026-12-29T14:20:42.705646+00:00",
   "source": "espn",
   "events": [
-    {
-      "date": "Today",
-      "datetime": "2026-12-29T02:00Z",
-      "team": "Golden State Warriors",
-      "sport": "NBA",
-      "opponent": "Phoenix Suns",
-      "type": "game",
-      "is_home": false
-    },
     {
       "date": "Tomorrow",
       "datetime": "2026-12-30T01:00Z",
@@ -131,6 +122,15 @@
     {
       "date": "In 12 days",
       "datetime": "2027-01-10T23:00Z",
+      "team": "Dallas Mavericks",
+      "sport": "NBA",
+      "opponent": "Memphis Grizzlies",
+      "type": "game",
+      "is_home": false
+    },
+    {
+      "date": "In 15 days",
+      "datetime": "2027-01-13T01:00Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
       "opponent": "Memphis Grizzlies",
