@@ -1,18 +1,9 @@
 {
-  "updated_at": "2026-12-29T22:58:02.630498+00:00",
+  "updated_at": "2026-12-30T04:27:04.206180+00:00",
   "source": "espn",
   "events": [
     {
       "date": "Tomorrow",
-      "datetime": "2026-12-30T01:00Z",
-      "team": "Dallas Mavericks",
-      "sport": "NBA",
-      "opponent": "Miami Heat",
-      "type": "game",
-      "is_home": true
-    },
-    {
-      "date": "In 2 days",
       "datetime": "2026-12-31T03:00Z",
       "team": "Golden State Warriors",
       "sport": "NBA",
@@ -21,7 +12,7 @@
       "is_home": true
     },
     {
-      "date": "In 4 days",
+      "date": "In 3 days",
       "datetime": "2027-01-02T01:30Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
@@ -30,7 +21,7 @@
       "is_home": false
     },
     {
-      "date": "In 5 days",
+      "date": "In 4 days",
       "datetime": "2027-01-03T00:30Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
@@ -39,7 +30,7 @@
       "is_home": false
     },
     {
-      "date": "In 5 days",
+      "date": "In 4 days",
       "datetime": "2027-01-03T01:30Z",
       "team": "Golden State Warriors",
       "sport": "NBA",
@@ -48,7 +39,7 @@
       "is_home": true
     },
     {
-      "date": "In 5 days",
+      "date": "In 4 days",
       "datetime": "2027-01-03T18:00Z",
       "team": "Dallas Cowboys",
       "sport": "NFL",
@@ -57,7 +48,7 @@
       "is_home": true
     },
     {
-      "date": "In 7 days",
+      "date": "In 6 days",
       "datetime": "2027-01-05T01:00Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
@@ -66,7 +57,7 @@
       "is_home": false
     },
     {
-      "date": "In 9 days",
+      "date": "In 8 days",
       "datetime": "2027-01-07T03:00Z",
       "team": "Golden State Warriors",
       "sport": "NBA",
@@ -75,7 +66,7 @@
       "is_home": true
     },
     {
-      "date": "In 10 days",
+      "date": "In 9 days",
       "datetime": "2027-01-08T01:00Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
@@ -84,7 +75,7 @@
       "is_home": true
     },
     {
-      "date": "In 10 days",
+      "date": "In 9 days",
       "datetime": "2027-01-08T03:00Z",
       "team": "Golden State Warriors",
       "sport": "NBA",
@@ -93,7 +84,7 @@
       "is_home": true
     },
     {
-      "date": "In 11 days",
+      "date": "In 10 days",
       "datetime": "2027-01-09T02:30Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
@@ -102,7 +93,7 @@
       "is_home": true
     },
     {
-      "date": "In 12 days",
+      "date": "In 11 days",
       "datetime": "2027-01-10T01:30Z",
       "team": "Golden State Warriors",
       "sport": "NBA",
@@ -111,7 +102,7 @@
       "is_home": true
     },
     {
-      "date": "In 12 days",
+      "date": "In 11 days",
       "datetime": "2027-01-10T05:00Z",
       "team": "Dallas Cowboys",
       "sport": "NFL",
@@ -120,7 +111,7 @@
       "is_home": false
     },
     {
-      "date": "In 12 days",
+      "date": "In 11 days",
       "datetime": "2027-01-10T23:00Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
@@ -129,13 +120,22 @@
       "is_home": false
     },
     {
-      "date": "In 15 days",
+      "date": "In 14 days",
       "datetime": "2027-01-13T01:00Z",
       "team": "Dallas Mavericks",
       "sport": "NBA",
       "opponent": "Memphis Grizzlies",
       "type": "game",
       "is_home": false
+    },
+    {
+      "date": "In 14 days",
+      "datetime": "2027-01-13T03:00Z",
+      "team": "Golden State Warriors",
+      "sport": "NBA",
+      "opponent": "Sacramento Kings",
+      "type": "game",
+      "is_home": true
     }
   ]
 }
