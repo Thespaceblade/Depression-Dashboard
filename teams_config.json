@@ -217,7 +217,7 @@
       "name": "North Carolina Tar Heels",
       "sport": "NCAA Basketball",
       "record": {
-        "wins": 9,
+        "wins": 10,
         "losses": 4,
         "ties": 0
       },
@@ -232,8 +232,8 @@
       "recent_rivalry_losses": [],
       "recent_streak": [
         "W",
-        "L",
         "W",
+        "L",
         "W",
         "W"
       ],

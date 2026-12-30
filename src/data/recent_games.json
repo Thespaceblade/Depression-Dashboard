@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-30T13:29:10.379078+00:00",
+  "updated_at": "2026-12-30T23:14:08.414444+00:00",
   "source": "espn",
   "games": [
+    {
+      "datetime": "2026-12-30T21:00Z",
+      "team": "North Carolina Tar Heels",
+      "sport": "NCAA Basketball",
+      "result": "W",
+      "type": "game",
+      "opponent": "California Golden Bears",
+      "team_score": 79,
+      "opponent_score": 62,
+      "score_margin": 17,
+      "is_home": true,
+      "is_overtime": false
+    },
     {
       "datetime": "2026-12-30T01:00Z",
       "team": "Dallas Mavericks",
@@ -234,19 +247,6 @@
       "opponent_score": 36,
       "score_margin": 26,
       "is_home": false,
-      "is_overtime": false
-    },
-    {
-      "datetime": "2026-12-06T20:00Z",
-      "team": "North Carolina Tar Heels",
-      "sport": "NCAA Basketball",
-      "result": "W",
-      "type": "game",
-      "opponent": "Butler Bulldogs",
-      "team_score": 84,
-      "opponent_score": 80,
-      "score_margin": 4,
-      "is_home": true,
       "is_overtime": false
     },
     {
