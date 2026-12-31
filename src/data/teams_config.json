@@ -114,7 +114,7 @@
       "name": "Golden State Warriors",
       "sport": "NBA",
       "record": {
-        "wins": 16,
+        "wins": 17,
         "losses": 17,
         "ties": 0
       },
@@ -127,9 +127,9 @@
       ],
       "recent_rivalry_losses": [],
       "recent_streak": [
-        "L",
         "W",
         "L",
+        "W",
         "L",
         "L"
       ],

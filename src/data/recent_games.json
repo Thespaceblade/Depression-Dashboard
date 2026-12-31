@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-31T04:36:43.472577+00:00",
+  "updated_at": "2026-12-31T13:44:14.836030+00:00",
   "source": "espn",
   "games": [
+    {
+      "datetime": "2026-12-31T03:00Z",
+      "team": "Golden State Warriors",
+      "sport": "NBA",
+      "result": "W",
+      "type": "game",
+      "opponent": "Houston Rockets",
+      "team_score": 106,
+      "opponent_score": 105,
+      "score_margin": 1,
+      "is_home": true,
+      "is_overtime": false
+    },
     {
       "datetime": "2026-12-30T21:00Z",
       "team": "North Carolina Tar Heels",
@@ -143,19 +156,6 @@
       "opponent_score": 118,
       "score_margin": 10,
       "is_home": false,
-      "is_overtime": false
-    },
-    {
-      "datetime": "2026-12-23T03:30Z",
-      "team": "Golden State Warriors",
-      "sport": "NBA",
-      "result": "L",
-      "type": "game",
-      "opponent": "Dallas Mavericks",
-      "team_score": 118,
-      "opponent_score": 128,
-      "score_margin": 10,
-      "is_home": true,
       "is_overtime": false
     },
     {
