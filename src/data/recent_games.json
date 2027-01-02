@@ -1,7 +1,20 @@
 {
-  "updated_at": "2027-01-01T23:04:52.770528+00:00",
+  "updated_at": "2027-01-02T04:21:22.363984+00:00",
   "source": "espn",
   "games": [
+    {
+      "datetime": "2027-01-02T01:30Z",
+      "team": "Dallas Mavericks",
+      "sport": "NBA",
+      "result": "W",
+      "type": "game",
+      "opponent": "Houston Rockets",
+      "team_score": 114,
+      "opponent_score": 104,
+      "score_margin": 10,
+      "is_home": false,
+      "is_overtime": false
+    },
     {
       "datetime": "2026-12-31T03:00Z",
       "team": "Golden State Warriors",
@@ -182,19 +195,6 @@
       "opponent_score": 30,
       "score_margin": 7,
       "is_home": false,
-      "is_overtime": false
-    },
-    {
-      "datetime": "2026-12-20T01:00Z",
-      "team": "Dallas Mavericks",
-      "sport": "NBA",
-      "result": "W",
-      "type": "game",
-      "opponent": "Chicago Bulls",
-      "team_score": 128,
-      "opponent_score": 107,
-      "score_margin": 21,
-      "is_home": true,
       "is_overtime": false
     },
     {
